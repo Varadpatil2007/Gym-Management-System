@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Member Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+
+<h1 class="text-3xl font-bold mb-6">Member Dashboard</h1>
+
+<div class="bg-white p-6 rounded shadow mb-6">
+<h2 class="font-bold">Workout Plan</h2>
+<p id="workout"></p>
+</div>
+
+<div class="bg-white p-6 rounded shadow mb-6">
+<h2 class="font-bold">Attendance Record</h2>
+<ul id="attendanceList"></ul>
+</div>
+
+<div id="expiryNotice" class="bg-red-500 text-white p-4 rounded hidden">
+Membership Expiring Soon!
+</div>
+
+<script src="member.js"></script>
+</body>
+</html>

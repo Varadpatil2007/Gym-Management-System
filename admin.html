@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GymPro Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex min-h-screen">
+
+<!-- Sidebar -->
+<div class="w-64 bg-gray-900 text-white p-6">
+<h2 class="text-2xl font-bold mb-6">🏋️ GymPro</h2>
+<ul class="space-y-3">
+<li><button onclick="show('dashboard')">Dashboard</button></li>
+<li><button onclick="show('addMember')">Add Member</button></li>
+<li><button onclick="show('attendance')">Attendance</button></li>
+<li><button onclick="show('payment')">Payments</button></li>
+<li><button onclick="show('workout')">Workout & Diet</button></li>
+</ul>
+</div>
+
+<div class="flex-1 p-8">
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+<h1 class="text-3xl font-bold mb-4">Dashboard</h1>
+
+<div class="grid grid-cols-3 gap-4 mb-6">
+<div class="bg-white p-6 shadow rounded">
+Total Members
+<h2 id="totalMembers" class="text-3xl font-bold"></h2>
+</div>
+</div>
+
+<h2 class="text-xl font-bold mb-2">Members List</h2>
+<table class="w-full bg-white shadow rounded">
+<thead class="bg-gray-200">
+<tr>
+<th>Name</th><th>Email</th>
+</tr>
+</thead>
+<tbody id="memberTable"></tbody>
+</table>
+</div>
+
+<!-- ADD MEMBER -->
+<div id="addMember" class="hidden">
+<h1 class="text-2xl mb-4">Add Member</h1>
+
+<input id="mName" placeholder="Full Name" class="border p-2 mb-2 w-full">
+<input id="mEmail" placeholder="Email" class="border p-2 mb-2 w-full">
+<input id="mPass" type="password" placeholder="Password" class="border p-2 mb-2 w-full">
+<input id="mConfirm" type="password" placeholder="Confirm Password" class="border p-2 mb-2 w-full">
+
+<button onclick="addMember()" class="bg-blue-600 text-white px-4 py-2 rounded">
+Add Member
+</button>
+
+<p id="addError" class="text-red-500 mt-2"></p>
+</div>
+
+<!-- ATTENDANCE -->
+<div id="attendance" class="hidden">
+<h1 class="text-2xl mb-4">Attendance</h1>
+
+<select id="attUser" class="border p-2 mb-2 w-full"></select>
+<button onclick="markAttendance()" 
+class="bg-green-600 text-white px-4 py-2 rounded">
+Mark Present Today
+</button>
+
+<h2 class="mt-6 font-bold">Attendance Records</h2>
+<table class="w-full bg-white mt-2 shadow">
+<thead class="bg-gray-200">
+<tr><th>Date</th></tr>
+</thead>
+<tbody id="attTable"></tbody>
+</table>
+
+<button onclick="downloadExcel()" 
+class="mt-4 bg-blue-600 text-white px-4 py-2 rounded">
+Download Monthly Excel
+</button>
+</div>
+
+<!-- PAYMENT -->
+<div id="payment" class="hidden">
+<h1 class="text-2xl mb-4">Payment</h1>
+
+<select id="payUser" class="border p-2 mb-2 w-full"></select>
+
+<select id="planSelect" class="border p-2 mb-2 w-full">
+<option value="1000">Monthly - ₹1000</option>
+<option value="2500">3 Months - ₹2500</option>
+<option value="5000">6 Months - ₹5000</option>
+<option value="9000">1 Year - ₹9000</option>
+</select>
+
+<select id="payMethod" class="border p-2 mb-2 w-full">
+<option value="cash">Cash</option>
+<option value="online">Online</option>
+</select>
+
+<button onclick="processPayment()" 
+class="bg-purple-600 text-white px-4 py-2 rounded">
+Pay Now
+</button>
+
+<h2 class="mt-6 font-bold">Payment Records</h2>
+<table class="w-full bg-white shadow mt-2">
+<thead class="bg-gray-200">
+<tr>
+<th>Member</th><th>Amount</th><th>Method</th><th>Status</th>
+</tr>
+</thead>
+<tbody id="paymentTable"></tbody>
+</table>
+</div>
+
+<!-- WORKOUT + DIET -->
+<div id="workout" class="hidden">
+<h1 class="text-2xl mb-4">Assign Workout & Diet</h1>
+
+<select id="wdUser" class="border p-2 mb-2 w-full"></select>
+
+<h2 class="font-bold mt-4">Workout Plan</h2>
+<textarea id="monday" placeholder="Monday" class="border p-2 w-full mb-2"></textarea>
+<textarea id="tuesday" placeholder="Tuesday" class="border p-2 w-full mb-2"></textarea>
+<textarea id="wednesday" placeholder="Wednesday" class="border p-2 w-full mb-2"></textarea>
+<textarea id="thursday" placeholder="Thursday" class="border p-2 w-full mb-2"></textarea>
+<textarea id="friday" placeholder="Friday" class="border p-2 w-full mb-2"></textarea>
+
+<h2 class="font-bold mt-4">Diet Plan</h2>
+<textarea id="dietMonday" placeholder="Monday Diet" class="border p-2 w-full mb-2"></textarea>
+<textarea id="dietTuesday" placeholder="Tuesday Diet" class="border p-2 w-full mb-2"></textarea>
+
+<button onclick="assignPlan()" 
+class="bg-green-600 text-white px-4 py-2 rounded">
+Save Plan
+</button>
+
+</div>
+
+</div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

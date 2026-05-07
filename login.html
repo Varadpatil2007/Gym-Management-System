@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+<div class="bg-white p-8 rounded-xl shadow-lg w-96">
+<h2 class="text-2xl font-bold mb-6 text-center">Login</h2>
+
+<input id="email" placeholder="Email" class="w-full p-2 border mb-3 rounded">
+<input id="password" type="password" placeholder="Password" class="w-full p-2 border mb-3 rounded">
+<input id="confirm" type="password" placeholder="Confirm Password" class="w-full p-2 border mb-3 rounded">
+
+<button onclick="login()" class="w-full bg-blue-600 text-white p-2 rounded">Login</button>
+
+<p id="error" class="text-red-500 mt-3 text-center"></p>
+</div>
+
+<script>
+function login(){
+
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const confirmInput = document.getElementById("confirm");
+  const errorText = document.getElementById("error");
+
+  const email = emailInput.value.trim();
+  const pass = passwordInput.value.trim();
+  const confirm = confirmInput.value.trim();
+
+  if(!email || !pass || !confirm){
+    errorText.innerText = "All fields are required";
+    return;
+  }
+
+  if(pass !== confirm){
+    errorText.innerText = "Passwords do not match";
+    return;
+  }
+
+  fetch("http://localhost:5000/api/auth/login",{
+    method:"POST",
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:email, password:pass})
+  })
+  .then(res => {
+    if(!res.ok) throw new Error();
+    return res.json();
+  })
+  .then(data=>{
+    localStorage.setItem("user", JSON.stringify(data));
+
+    if(data.role === "admin"){
+      window.location = "admin.html";
+    }else{
+      window.location = "member.html";
+    }
+  })
+  .catch(()=>{
+    errorText.innerText = "Invalid Login Credentials";
+  });
+}
+</script>
+
+</body>
+</html>
